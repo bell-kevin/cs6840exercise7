@@ -1,0 +1,69 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlength{\parskip}{0.7em}
+
+\title{Exercise 4.6: Solution \\ \large PMC Chapter 4}
+\author{Kevin Bell and Michael Voskanyan}
+\date{}
+
+\begin{document}
+\maketitle
+
+\textbf{Consider the following transition system $TS$:}
+\begin{center}
+    \includegraphics[width=0.85\textwidth]{TS.png}
+\end{center}
+
+Let $P_\text{safe}$ be the regular safety property:
+\begin{quote}
+\emph{``Always, if $a$ is valid and $b \wedge \neg c$ was valid somewhere before, then $a$ and $b$ do not hold thereafter at least until $c$ holds.''}
+\end{quote}
+
+\textbf{Examples:}
+\begin{itemize}[noitemsep]
+    \item $\{b\}~\emptyset~\{a, b\}~\{a, b, c\} \in \mathrm{Pref}(P_\text{safe})$
+    \item $\{a, b\}~\{a, b\}~\emptyset~\{b, c\} \in \mathrm{Pref}(P_\text{safe})$
+    \item $\{b\}~\{a, c\}~\{a\}~\{a, b, c\} \in \mathrm{BadPref}(P_\text{safe})$
+    \item $\{b\}~\{a, c\}~\{a, c\}~\{a\} \in \mathrm{BadPref}(P_\text{safe})$
+\end{itemize}
+
+\section*{(a) Define an NFA $A$ such that $L(A) = \mathrm{MinBadPref}(P_\text{safe})$}
+
+An NFA that accepts the set of minimal bad prefixes of $P_\text{safe}$ is:
+
+\begin{center}
+    \includegraphics[width=0.85\textwidth]{answer.png}
+\end{center}
+
+\section*{(b) Does $TS \models P_\text{safe}$?}
+
+First we apply the $TS \otimes A$ construction which yields:
+
+\begin{center}
+    \includegraphics[width=0.85\textwidth]{otherAnswer.png}
+\end{center}
+
+A counterexample to $TS \models P_\text{safe}$ is given by the following initial path fragment in $TS \otimes A$:
+\[
+\pi_{\otimes} = \langle s_0, q_1 \rangle \langle s_3, q_2 \rangle \langle s_1, q_2 \rangle \langle s_4, q_2 \rangle \langle s_5, q_3 \rangle
+\]
+
+By projection on the state components, we get a path in the underlying transition system:
+\[
+\pi = s_0 s_3 s_1 s_4 s_5
+\qquad
+\text{with}
+\qquad
+\mathrm{trace}(\pi) = \{a, b\} \; \{a, c\} \; \{a, b, c\} \; \{a, c\} \; \{a, b\}
+\]
+
+Obviously, $\mathrm{trace}(\pi) \in \mathrm{BadPref}(P_\text{safe})$, so we have
+\[
+\mathrm{Traces}_{\mathrm{fin}}(TS) \cap \mathrm{BadPref}(P_\text{safe}) \neq \emptyset.
+\]
+By Lemma 3.25, this yields $TS \not\models P_\text{safe}$.
+
+\end{document}
